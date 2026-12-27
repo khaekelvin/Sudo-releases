@@ -5,12 +5,14 @@ All notable changes to Sudo are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Sudo uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Published builds so far are unsigned test releases. The current app version on
-`main` is still 0.1.2. Everything after that release is listed under Unreleased.
+Published builds so far are unsigned test releases. The current published
+version is 0.1.3.
 
 ## [Unreleased]
 
-Changes after 0.1.2, through December 27, 2026.
+## [0.1.3] - 2026-12-27
+
+Unsigned test build.
 
 ### Notes
 
@@ -20,6 +22,15 @@ Changes after 0.1.2, through December 27, 2026.
   or AVIF files up to 20 MB. Images are stored with the notes, and a note links
   to them so a shared copy still opens the pictures. Deleting a note also
   removes its images, unless another note still shows them.
+- Notes can also attach other files. Paste, drop, or pick a file up to 20 MB.
+  Pictures are shown in the note; other files are linked. Deleting a note also
+  removes its attachments, unless another note still uses them.
+- Notes take checklists, rich paste, and shortcuts. Type `/` for headings,
+  lists, tables, and inserts. Ctrl+B, Ctrl+I, and Ctrl+K format the selection.
+  Pasted text from a document keeps headings, lists, and tables.
+- Filter notes by title, text, or tags. Matching notes stay visible with the
+  folders that hold them.
+- Mention a bot in a note comment to ask it to reply.
 - Editing a note shows a Save / Discard bar. Ctrl+S saves. Leaving with unsaved
   edits to another note asks first. (#1, #2)
 - Deleting a note or folder asks for confirmation. Deleting a folder also
@@ -30,6 +41,14 @@ Changes after 0.1.2, through December 27, 2026.
 - The Save / Discard bar is easier to read: stronger outline and shadow, matching
   button corners, and Discard in the normal text color. (#2)
 - If Spaces cannot load, the sidebar shows the error and a Retry button. (#6)
+- Unsaved note edits stay if you leave Notes before saving.
+- Note changes are written at once, so a quit is less likely to lose them.
+
+#### Fixed
+
+- Unsharing a folder of notes keeps everything inside it private. Sharing the
+  folder again restores the notes that folder had hidden. A note made private
+  on its own stays private.
 
 ### Tasks
 
@@ -44,8 +63,8 @@ Changes after 0.1.2, through December 27, 2026.
   immediately. (#3)
 - Start a chosen agent on a pull request or issue. After the prompt lands in
   the composer, a hint asks you to review it before sending. (#3, #6)
-- Ask bots about a pull request. Their answers stay as drafts until you post
-  them. (#3)
+- Ask bots about a pull request or an issue. Their answers stay as drafts until
+  you post them. (#3)
 - Add to board creates a filled-in task with the facts, files, description,
   comments, failing log, and checklist, then offers a View task action. Adding
   an item leaves you on the GitHub list. (#3, #6)
@@ -53,6 +72,7 @@ Changes after 0.1.2, through December 27, 2026.
   and total. Empty and error states include Retry. (#6)
 - Tasks shows placeholder rows and a loading screen while GitHub connects.
   Checks that are still running spin. (#3)
+- Board cards show labels, and you can add a custom label. (#9)
 
 #### Changed
 
@@ -62,13 +82,28 @@ Changes after 0.1.2, through December 27, 2026.
 - The manual task board fits smaller windows. Cards can be opened from the
   keyboard. (#6)
 - If a bot or room cannot start a task, the task leaves In Progress and the
-  error is shown. The bot is told to work in the task's project folder. (#6)
+  error is shown. The bot is told to work in the task's project folder. (#6, #9)
+- A bot or room task starts by itself only at its Schedule time. A target date
+  is a deadline. Give older tasks a Schedule time if they should start on
+  their own.
+- GitHub shows the last lists it saw, including after a restart, while it
+  refreshes. Sign-in and the repository list are asked together.
+- Queued tasks stay visibly waiting. The queue moves on if the running task is
+  deleted or fails. (#9)
 
 #### Fixed
 
 - The manual task list survives a quit while a bot or room is running a task.
-  An interrupted task assigned to a bot or room can start again after launch
-  when its date or time has passed. (#3)
+  An interrupted task moves back to Planned. It starts again after launch only
+  when its Schedule time has passed. (#3)
+- Failed, stopped, empty, crashed, and hung bot or room runs leave the task
+  unfinished and retryable, with the reason from that run. A run that does not
+  start within three minutes, or that makes no progress for twenty minutes, is
+  treated as hung. (#9)
+- A missing project folder refuses the run and says why. (#9)
+- Deleting a bot or room unassigns its tasks. (#9)
+- A failed scheduled start does not retry in a loop. Run still works. (#9)
+- GitHub loads much faster.
 
 #### Removed
 
@@ -128,8 +163,9 @@ Changes after 0.1.2, through December 27, 2026.
   filtered. Alt+Arrow keys and the project menu can also move a project. (#6)
 - Each project row can list its open and closed chats. Closed chats are faded.
   Clicking a closed chat brings its tab back.
-- Workspaces under a project hang off a branch line. A merged branch curves
-  back into the main line. A folder with uncommitted changes is flagged. (#3)
+- Archive or delete a project's chats from the sidebar. Archived chats sit
+  under Archived. Unarchive brings a chat back. Deleting a chat asks first
+  and cannot be undone.
 - Activity has a Clear button. Finished entries from earlier days drop off at
   local midnight. Working and Needs input entries stay. Clearing the list does
   not delete chats. (#3)
@@ -137,6 +173,11 @@ Changes after 0.1.2, through December 27, 2026.
 
 #### Changed
 
+- Each project is a rounded card in the sidebar, with a coloured folder. A
+  project row is named after its open chat. Clicking the row opens that chat.
+  The second line shows status, age, and branch, with the chats' agent logos.
+  A marker shows working, a question, an error, or a finished turn you have
+  not opened yet. A merged branch is marked on that line.
 - Project and workspace rows hide the folder path on hover. (#3)
 - Untitled chat tabs are named after the first message.
 - Reopening a closed chat switches to that workspace and tab. A missing saved
@@ -145,6 +186,10 @@ Changes after 0.1.2, through December 27, 2026.
 - The left column can show a large Sudo mark. Appearance has a setting to turn
   it off. (#3)
 
+#### Removed
+
+- Branch lines and rings under a project in the sidebar.
+
 ### Chat and agents
 
 #### Added
@@ -152,6 +197,9 @@ Changes after 0.1.2, through December 27, 2026.
 - Claude chats have an auto-compact setting and a context usage report in the
   usage popover.
 - Approval cards show a readable title for the request.
+- Chat attachments open large in a viewer. Pictures and text files grow out of
+  their thumbnail and back. A reply can show a picture by its full local path.
+  Network shares are refused.
 
 #### Changed
 
@@ -161,6 +209,9 @@ Changes after 0.1.2, through December 27, 2026.
   A page that is still loading shows a loading screen, and a page that fails
   shows an error for that view. (#6)
 - File search works in folders that are not git repositories.
+- The folder name under the composer is the folder on disk. Renaming a project
+  in the sidebar does not change it.
+- File search in a project also finds files by name.
 
 #### Fixed
 
@@ -168,6 +219,14 @@ Changes after 0.1.2, through December 27, 2026.
   fixes it." The technical error is still written to the console. (#2)
 - Auto-continue after a usage limit waits for a real reset time and skips a
   wait that is too long for the timer. (#1)
+- Installed agents are found when Sudo is opened from the desktop. Sudo loads
+  the login shell PATH at startup and looks for MiMo in its install folder.
+  An agent error shows its detail instead of a bare Internal error. (#8)
+- Saving a file no longer damages a file that is not UTF-8. That file opens
+  read-only. A failed save says why, and a deleted file can be saved back if
+  its folder is still there.
+- Closing a terminal that is still running a command asks first when that
+  confirmation is on.
 
 ### CLI Apps
 
@@ -180,6 +239,9 @@ Changes after 0.1.2, through December 27, 2026.
   wait after each try.
 - CLI Apps warns when `sudo-app` is missing from PATH, or when another
   `sudo-app` would run first.
+- CLI Apps has an Overview: uptime, CPU, memory, and errors, your services,
+  and their logs in one place. You can filter the logs, search them, copy
+  them, or ask in Debug chat about an error.
 
 #### Changed
 
@@ -233,6 +295,13 @@ Changes after 0.1.2, through December 27, 2026.
   settings and bots from the bundle. (#6)
 - Saving a file, opening a folder in another app, and other shell errors show
   in the window. (#6)
+- Skills & MCP settings are reorganised. MCP servers are listed with a form to
+  add one. Installed skills can be filtered, searched, refreshed, or opened in
+  Skills.
+- The welcome screen avatars stay in place on hover. (#7)
+- Number fields no longer show the browser's white arrows.
+- Deleting a custom theme asks first.
+- In Settings, Escape in a field leaves the field. Escape elsewhere goes back.
 
 #### Fixed
 
@@ -240,6 +309,8 @@ Changes after 0.1.2, through December 27, 2026.
   and shows the real result. A missing release is reported as an error.
 - Update checks from About use the app updater, so a blocked page request no
   longer reports "Up to date" when the check never ran.
+- The preview browser steps aside when a dialog or menu covers it.
+- Terminals follow the active theme's colours.
 
 #### Removed
 
@@ -249,6 +320,7 @@ Changes after 0.1.2, through December 27, 2026.
   before a force push, CLI in external terminals, notify on automation
   failure, browser homepage, allow agents to inspect the browser page, and
   desktop-control confirmation. (#1)
+- The Plugins section in Settings.
 
 ### Reliability
 
@@ -263,6 +335,7 @@ Changes after 0.1.2, through December 27, 2026.
   resets at local midnight. (#1)
 - Each profile keeps its own debug chat folder and Agent API file.
 - The background service skips broadcasts to clients that have not signed in.
+- Resetting settings also restores the default theme.
 
 ### Security
 
@@ -270,6 +343,7 @@ Changes after 0.1.2, through December 27, 2026.
 - Opening a folder in an editor on Windows handles unusual folder names safely.
 - Attachment and workspace file checks stay inside the project folder. (#1)
 - Catalog skills stay pinned to one commit.
+- Chat replies do not open pictures from a network share.
 
 ## [0.1.2] - 2026-12-20
 
